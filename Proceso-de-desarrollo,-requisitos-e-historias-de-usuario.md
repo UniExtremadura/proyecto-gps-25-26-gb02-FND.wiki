@@ -1,9 +1,9 @@
-# Identificación del modelo del proceso de desarrollo a seguir.
+# Identificación del modelo del proceso de desarrollo a seguir.   
 Como ha sido mencionado en el “Team Charter”, el modelo del proceso de desarrollo elegido para la elaboración del proyecto está basado en la metodología SCRUM, la cual ha sido levemente modificada con respecto a las reuniones, manteniendo el resto de procesos y estrategias igual que en el modelo original.
 
 Los detalles específicos de los cambios hechos en contraste con SCRUM se pueden encontrar más abajo.
 
-# Definición del proceso de desarrollo.
+# Definición del proceso de desarrollo.  
 Cabe destacar que en la metodología SCRUM que vamos a seguir, hemos establecido una duración de *sprint* de una semana.
 
 Al ser una metodología SCRUM, el proceso que a continuación se detalla sigue la estructura de tal metodología.
@@ -18,12 +18,12 @@ Al finalizar el *sprint* pasada la semana, se realizará una reunión en la que 
 
 Se ha establecido que se realizarán 3 *sprints*.
 
-# Definición de la idea o producto a desarrollar.
+# Definición de la idea o producto a desarrollar.  
 Siguiendo el desarrollo propuesto en la asignatura de ASEE nuestro producto se trata de la página web “Bandcamp” una página de compra-venta de música en diversos formatos y una comunidad musical en línea donde fans apasionados descubren artistas que adoran, se conectan con ellos y los apoyan directamente.
 
 # Definición de los requisitos.
 
-* **Métricas de éxito.**  
+* Métricas de éxito.  
   Para considerar el proyecto un éxito, será necesario:   
 1. Abordar el 100% de los requisitos necesarios, y un 75% de los demás requisitos.
 
@@ -31,7 +31,7 @@ Siguiendo el desarrollo propuesto en la asignatura de ASEE nuestro producto se t
 
 3. Se debe garantizar la satisfacción de los encargados de los dueños del proyecto (PO), así como los encargados de la revisión de calidad del proyecto (QA).
 
-* **Supuestos y necesidades**
+* Supuestos y necesidades
 
 La empresa estima que para este proyecto los perfiles medios de potenciales clientes a los que está dirigido este proyecto son los siguientes:
 
@@ -70,7 +70,7 @@ Nota sobre granularidad: Los requisitos de la página web han sido definidos con
 |  | R13 | Modificar álbum | Permite editar los datos de un álbum (nombre, portada, descripción) |
 |  | R14 | Eliminar álbum | Elimina un álbum de la plataforma |
 |  | R15 | Ver contenido del álbum | Los usuarios pueden consultar las canciones incluidas en un álbum |
-|  | R16 | Añadir canción al álbum | Permite asociar nuevas canciones a un álbum existente |
+|  | R16 | Añadir y eliminar canción al álbum | Permite asociar nuevas canciones a un álbum existente |
 |  | R17 | Comprar álbum | Los usuarios pueden adquirir un álbum completo mediante el sistema de pago |
 | Canciones | R18 | Crear canción | Permite registrar una canción en la base de datos |
 |  | R19 | Modificar canción | Posibilita actualizar datos de la canción |
@@ -81,6 +81,7 @@ Nota sobre granularidad: Los requisitos de la página web han sido definidos con
 |  | R24 | Modificar merchandising | Posibilita actualizar los detalles de un producto (precio, stock, descripción) |
 |  | R25 | Eliminar merchandising | Permite retirar un producto del catálogo |
 |  | R26 | Ver merchandising | Los usuarios pueden consultar los productos disponibles |
+|  | R47 | Comprar merchandising | Los usuarios pueden comprar el merchandising |
 | Sistema de estadísticas | R27 | Obtener estadísticas de canción | Muestra métricas de una canción (número de reproducciones, ventas, descargas) |
 |  | R28 | Obtener estadísticas del artista | Genera estadísticas globales sobre el rendimiento del artista |
 |  | R29 | Obtener recomendaciones para usuario | Ofrece sugerencias personalizadas basadas en historial y gustos |
@@ -95,16 +96,16 @@ Nota sobre granularidad: Los requisitos de la página web han sido definidos con
 |  | R38 | Añadir producto al carrito | Permite añadir un producto a un carrito de la compra en caso de querer comprar más de 1 producto o unidad de producto |
 |  | R39 | Eliminar producto del carrito | Permite eliminar un producto del carrito |
 |  | R40 | Ver contenido del carrito | Permite ver qué productos hay en el carrito en ese instante |
-| **Característica** | **ID** | **Requisito no funcional** | **Descripción**  |
+| Característica | ID | Requisito no funcional | Descripción  |
 | General | R41 | Interfaz intuitiva | El diseño debe ser simple y fácil de usar para todo tipo de usuarios |
 |  | R42 | Rapidez de carga | Las páginas y recursos deben cargarse en pocos segundos para una buena experiencia |
 |  | R43 | Mensajes de error | El sistema debe mostrar mensajes claros y comprensibles ante fallos o errores |
 |  | R44 | Tolerancia a fallos | El sistema debe continuar funcionando aunque se produzcan errores menores o caídas parciales |
 |  | R45 | Validación de datos | El sistema debe garantizar la integridad de los datos |
-| **Característica** | **ID** | **Requisito fuera de alcance** | **Descripción**  |
+| Característica | ID | Requisito fuera de alcance | Descripción  |
 | Descartado | R46 | División en roles | Sistema de roles diferenciado (administrador, usuario, etc.) |
 
-* **Historias de usuario**
+# Historias de usuario
 
 A continuación se muestra una lista de historias de usuario relacionadas con los diferentes requisitos que se han definido previamente.
 
@@ -114,28 +115,41 @@ Esto nos ayuda a comprender mejor los requisitos y como funcionan entre sí.
 
 Los criterios de aceptación siguen la siguiente nomenclatura: RN, donde “R” es el requisito, y “N” el número ordinal de ese requisito en la categoría.
 
-| Categoría | Historia de usuario | Criterios de aceptación |
-| :---: | ----- | :---: |
-| Usuarios | Como usuario, quiero modificar los datos de mi perfil, para mantener mi información actualizada. |  R2 \+ R3 → R4 |
-| Pistas / Canciones / Álbumes | Como artista, quiero subir mis canciones a la plataforma, para darlas a conocer y venderlas a mis fans. | R8 |
-| Pistas / Canciones / Álbumes | Como artista, quiero crear un álbum y añadir canciones a él, para ofrecer un producto completo a mis seguidores. | R12 \+ R16 |
-| Pistas / Canciones / Álbumes | Como usuario, quiero escuchar una canción antes de comprarla, para evaluar si me interesa adquirirla. | R11 |
-| Pistas / Canciones / Álbumes | Como usuario, quiero comprar una canción individual, para mi conveniencia. | R6 \+ R22 |
-| Pistas / Canciones / Álbumes | Como usuario, quiero consultar el contenido de un álbum, para decidir si me interesa adquirirlo completo. | R15 |
-| Merchandising | Como artista, quiero subir productos de merchandising (camisetas, vinilos, etc.), para ofrecer opciones adicionales de apoyo a mis fans. | R23 |
-| Merchandising | Como usuario, quiero ver los productos de merchandising disponibles, para comprar artículos relacionados con mis artistas favoritos. | R26 |
-| Merchandising | Como usuario, quiero añadir un producto de merchandising al carrito, para comprarlo junto con otros ítems. | R38 |
-| Catálogo, búsqueda y filtros | Como usuario, quiero usar una barra de búsqueda para encontrar canciones rápidamente al contenido que me interesa. | R36 |
-| Catálogo, búsqueda y filtros | Como usuario, quiero aplicar filtros (género, precio, popularidad, etc.), para refinar los resultados y encontrar más fácilmente lo que busco. | R37 |
-| Catálogo, búsqueda y filtros | Como usuario, quiero visualizar un catálogo general de canciones y álbumes, para descubrir nueva música. | R35 |
-| Estadísticas y recomendaciones | Como artista, quiero obtener estadísticas de mis canciones (ventas, reproducciones, descargas), para entender el impacto de mi música. | R27 |
-| Estadísticas y recomendaciones | Como usuario, quiero recibir recomendaciones basadas en mis gustos y compras previas, para descubrir nueva música afín a mis intereses. | R29 |
-| Discográficas | Como discográfica, quiero crear un perfil dentro de la plataforma, para gestionar mis artistas y su catálogo. | R30 |
-| Discográficas | Como usuario, quiero visualizar información de una discográfica, para descubrir otros artistas relacionados. | R33 |
-| Misc. | Como usuario, quiero comprar tarjetas regalo, para regalar saldo a otra persona que use la plataforma. | R34 |
-| Misc. | Como usuario, quiero ver y gestionar el contenido de mi carrito, para tener control sobre lo que planeo comprar. | R38 \+ R39 \+ R40 |
+| ID | Categoría | Historia de usuario | Criterios de aceptación |
+| :---: | :---: | ----- | :---: |
+| 1 | Usuarios | Como usuario, me gustaría poder crearme una cuenta en la plataforma para poder luego iniciar sesión y guardar mis datos ahí desde cualquier dispositivo | R1 → R2 \+ R45 |
+| 2 | Usuarios | Como usuario, quiero modificar los datos de mi perfil, para mantener mi información actualizada. |  R1 → R2 \+ R3 → R4 \+ R45 |
+| 3 | Usuarios | Como usuario, me gustaría poder añadir diferentes métodos de pago para poder utilizar las diferentes tarjetas de mi trabajo o personal. | R1 → R2 → R6 \+ R7 \+ R45 |
+| 4 | Usuarios | Como usuario, me gustaría poder dejar de serlo eliminando mi cuenta. | R1 → R2 → R5 |
+| 5 | Pistas / Canciones / Álbumes | Como artista, quiero subir mis canciones a la plataforma, para darlas a conocer y venderlas a mis fans. | R18 → R8 \+ R45 |
+| 6 | Pistas / Canciones / Álbumes | Como artista, quiero tener la capacidad de modificar datos sobre mis canciones y, además, eliminarlas por completo si lo necesito. | R18 → R8 → R9 \+ R10 \+ R19 \+ R20 \+ R45 |
+| 7 | Pistas / Canciones / Álbumes | Como artista, quiero crear un álbum y añadir canciones a él, para ofrecer un producto completo a mis seguidores. | R18 → R8 → R12 → R16 \+ R45 |
+| 8 | Pistas / Canciones / Álbumes | Como artista, quiero ser capaz de eliminar un álbum o modificarlo si es necesario. | R18 → R8 → R12 → R13 \+ R14 \+ R45 |
+| 9 | Pistas / Canciones / Álbumes | Como usuario, quiero escuchar una canción antes de comprarla, para evaluar si me interesa adquirirla. | R18 → R8 → R21 → R11 |
+| 10 | Pistas / Canciones / Álbumes | Como usuario, quiero comprar una canción individual, para mi conveniencia. | R1 → R2 → R6 → R18 → R8 → R22 \+ R45 |
+| 11 | Pistas / Canciones / Álbumes | Como usuario, quiero comprar un álbum con las canciones que incluye. | R1 → R2 → R6 → R18 → R8 → R12 → R16 → R15 → R17 \+ R45 |
+| 12 | Pistas / Canciones / Álbumes | Como usuario, quiero consultar el contenido de un álbum, para decidir si me interesa adquirirlo completo. | R18 → R8 → R12 → R16 → R15 \+ R45 |
+| 13 | Pistas / Canciones / Álbumes | Como usuario, quiero consultar las características de una canción para decidir si me interesa comprarla. | R18 → R8 → R21 |
+| 14 | Merchandising | Como artista, quiero subir productos de merchandising (camisetas, vinilos, etc.), para ofrecer opciones adicionales de apoyo a mis fans. | R23 \+ R45 |
+| 15 | Merchandising | Como artista, quiero poder modificar mis productos y merchandising, con tal de poder variar el precio o eliminarlos de la plataforma. | R23 → R24 \+ R25 \+ R45 |
+| 16 | Merchandising | Como usuario, quiero ver la información de productos de merchandising, para comprar artículos relacionados con mis artistas favoritos. | R23 → R26 \+ R45 |
+| 17 | Merchandising | Como usuario, quiero añadir un producto de merchandising al carrito, para comprarlo junto con otros ítems. | R26 →  R47 \+ R38 |
+| 18 | Catálogo, búsqueda y filtros | Como usuario, quiero usar una barra de búsqueda para encontrar canciones rápidamente al contenido que me interesa. | R36 |
+| 19 | Catálogo, búsqueda y filtros | Como usuario, quiero aplicar filtros (género, precio, popularidad, etc.), para refinar los resultados y encontrar más fácilmente lo que busco. | R35 → R37 |
+| 20 | Catálogo, búsqueda y filtros | Como usuario, quiero visualizar un catálogo general de canciones y álbumes, para descubrir nueva música. | R35 |
+| 21 | Estadísticas y recomendaciones | Como artista, quiero obtener estadísticas de mis canciones (ventas, reproducciones, descargas), para entender el impacto de mi música. | R18 → R27 \+ R45 |
+| 22 | Estadísticas y recomendaciones | Como usuario ajeno a la plataforma, me gustaría poder usar los datos de la plataforma de forma estadística. | R1 → R2 → R28 \+ R45 |
+| 23 | Estadísticas y recomendaciones | Como usuario, quiero recibir recomendaciones basadas en mis gustos y compras previas, para descubrir nueva música afín a mis intereses. | R1 → R2 → R29 \+ R45 |
+| 24 | Discográficas | Como discográfica, quiero crear un perfil dentro de la plataforma, para gestionar mis artistas y su catálogo. | R30 \+ R45 |
+| 25 | Discográficas | Como usuario, quiero visualizar información de una discográfica, para descubrir otros artistas relacionados. | R30 → R33 \+ R45 |
+| 26 | Discográficas | Como discográfica, quiero poder modificar la información de mi entidad, así como poder eliminarla en caso de que no quiera seguir más | R30 → R31 \+ R32 \+ R45 |
+| 27 | Misc. | Como usuario, quiero comprar tarjetas regalo, para regalar saldo a otra persona que use la plataforma. | R34 |
+| 28 | Misc. | Como usuario, quiero ver y gestionar el contenido de mi carrito, para tener control sobre lo que planeo comprar. | R38 \+ R39 \+ R40 |
+| 29 | No funcional | Como usuario, no quiero esperar para cambiar de página cada vez que abro un producto para comprar | R42 |
+| 30 | No funcional | Como usuario, no me gustaría estar dando vueltas buscando lo que necesito en la página. | R41 |
+| 31 | No funcional | Como artista, quiero que la página no borre mis ediciones al ocurrir errores \- mejor incluso si no los hay para empezar. | R43 \+ R44 \+ R45 |
 
-# Relaciones entre requisitos.
+# Relaciones entre requisitos.   
 En este apartado están representadas las relaciones entre los requisitos, en donde para el cumplimiento de cada uno de ellos es necesario que se cumplan los requisitos necesarios previos.
 
 * Usuarios  
@@ -169,3 +183,4 @@ En este apartado están representadas las relaciones entre los requisitos, en do
   * Comprar tarjetas regalo  
   * Búsqueda de contenido → Sistema de filtros  
   * Búsqueda de contenido → Canciones / Álbumes / Artistas / Merchandising
+
