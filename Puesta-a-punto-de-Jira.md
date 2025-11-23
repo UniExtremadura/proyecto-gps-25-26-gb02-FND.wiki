@@ -244,21 +244,3 @@ Al trabajar con Jira, podemos visualizar de manera clara la asignación de los r
 Por el momento no hay ningún sprint iniciado hasta el 29 de Octubre, así que existen métricas de Jira que no son posibles analizar. 
 
 En resumen, la práctica permitió comprender de manera aplicada cómo integrar herramientas tradicionales de planificación con entornos ágiles de gestión, reforzando la importancia del trabajo colaborativo en proyectos de desarrollo de software.
-
-# 
-
-# 6\. Reuniones del equipo.
-
-1. ## Sesión 4 \- 15/10/2025
-
-* **Integrantes presentes:**
-
-  * David de Miguel Palomino  
-  * Adrián Sánchez Galera  
-  * Carmen Torres Oliva  
-  * José Manuel de Torres Domínguez  
-  * Samuel Monasterio Pérez
-
-* **Actividades realizadas durante la sesión:**
-
-  En esta sesión, el equipo comenzó a preparar *Jira*, la Herramienta de Atlassian para la gestión de proyectos, orientada a la gestión de tareas y tiempos en proyectos software. Adrián Sánchez Galera creó la cuenta en jira Cloud con la versión gratuita e invitó a los demás miembros al grupo GB02-2025. Posteriormente, todos los integrantes se unieron al proyecto GB02-2025. la preparación del entorno se detalla en el documento. En esta sesión comenzamos a crear los primeros sprints y a crear las primeras historias de usuario hasta el final de la reunión.
