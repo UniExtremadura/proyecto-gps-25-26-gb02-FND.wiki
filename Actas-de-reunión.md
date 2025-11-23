@@ -1,5 +1,3 @@
-# Actas de reunión
-
 ## **Sesión 1 \- 24/09/2025**
 
 * **Integrantes presentes:**   
