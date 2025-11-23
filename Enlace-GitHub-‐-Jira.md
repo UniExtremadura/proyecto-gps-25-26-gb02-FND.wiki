@@ -1,10 +1,10 @@
-# 1\. Introducción {#1.-introducción}
+# 1\. Introducción
 
 El objetivo de esta práctica ha sido enlazar la aplicación de *Jira* con el desarrollo del proyecto. A partir de los repositorios de la organización UEX en Github, trata de relacionar cada commit de una tarea a su equivalente en Jira para que la aplicación registrase el proceso de desarrollo.
 
 Este ejercicio constituye la tercera entrega y toma como base el proyecto de *Jira* elaborado en la anterior entrega, con las historias de usuario y tareas ya creadas.
 
-# 2\. Inclusión y análisis de informes de Jira {#2.-inclusión-y-análisis-de-informes-de-jira}
+# 2\. Inclusión y análisis de informes de Jira
 
 En la anterior entrega para la práctica 2, los únicos informes disponibles a los que había acceso eran el Informe de diagrama de flujo acumulado y cierta información resumida del proyecto. 
 
@@ -41,11 +41,11 @@ Por otra parte, podemos observar el **informe de velocidad** que nos muestra las
 
 <img width="886" height="503" alt="image" src="https://github.com/user-attachments/assets/b4d9fc07-adc6-4dde-9f76-37a63c3524d5" />
 
-	Una vez que se han finalizado todos los Sprints, podemos obtener el resumen de la finalización del proyecto, encontrando el número de las tareas finalizadas, las últimas actualizaciones, y finalmente el gráfico del resumen de estado, en el cual anteriormente se podían visualizar las tareas pendientes, las tareas en curso y las completadas, pero actualmente solo se pueden visualizar todas ellas como completas.
+Una vez que se han finalizado todos los Sprints, podemos obtener el resumen de la finalización del proyecto, encontrando el número de las tareas finalizadas, las últimas actualizaciones, y finalmente el gráfico del resumen de estado, en el cual anteriormente se podían visualizar las tareas pendientes, las tareas en curso y las completadas, pero actualmente solo se pueden visualizar todas ellas como completas.
 
 <img width="886" height="642" alt="image" src="https://github.com/user-attachments/assets/5569e77f-70d1-4b35-b292-d8471c2b437a" />
 
-# 3\. Configuración de la conexión GitHub {#3.-configuración-de-la-conexión-github}
+# 3\. Configuración de la conexión GitHub
 
 La estructura del proyecto en Github consta en 5 repositorios, uno para cada microservicio:
 
