@@ -13,11 +13,11 @@ Por esta razón, los diagramas reflejan el pequeño marco de tiempo en el que se
 
 El diagrama de flujo acumulado, también realizado en la anterior entrega, refleja este aspecto de forma bastante clara. Este es el diagrama que obtuvimos en la práctica 2:
 
-![][image1]
+<img width="886" height="329" alt="image" src="https://github.com/user-attachments/assets/754038ff-8b9b-4458-9ea1-8795f476f7bd" />
 
 Mientras que este es el diagrama que hemos obtenido en esta práctica 3:
 
-![][image2]
+<img width="886" height="469" alt="image" src="https://github.com/user-attachments/assets/7a63aef5-b76a-4884-81e4-b02de6ac2cea" />
 
 Como se puede observar, las actividades en progreso (fina linea azul) y actividades completas (color verde) suben en pico al final, aunque las tareas ya estuviesen planteadas desde antes. 
 
@@ -25,25 +25,25 @@ La misma lógica se aplica para los 3 gráficos **burn-up**, que registran la ac
 
 Sprint 1:
 
-![][image3]
+<img width="886" height="518" alt="image" src="https://github.com/user-attachments/assets/2a20fba3-aae8-487e-96c2-2a73f3f3a449" />
 
 Sprint 2:
 
-![][image4]
+<img width="886" height="506" alt="image" src="https://github.com/user-attachments/assets/b10ee2b9-8182-4825-86ad-14aad0fd5941" />
 
 Sprint 3:
 
-![][image5]
+<img width="886" height="493" alt="image" src="https://github.com/user-attachments/assets/2e2d250d-d54b-4010-bc26-9da5e0ff4a54" />
 
 Los informes de **trabajo pendiente** representan el trabajo pendiente. En nuestro caso son la inversa de los tres gráficos anteriormente mostrados y muestran básicamente la misma información.
 
 Por otra parte, podemos observar el **informe de velocidad** que nos muestra las diferentes cargas de trabajo entre los tres sprints, así como el tiempo estimado para cada uno de ellos, el promedio y la cantidad de trabajo completado en cada uno.
 
-![][image6]
+<img width="886" height="503" alt="image" src="https://github.com/user-attachments/assets/b4d9fc07-adc6-4dde-9f76-37a63c3524d5" />
 
 	Una vez que se han finalizado todos los Sprints, podemos obtener el resumen de la finalización del proyecto, encontrando el número de las tareas finalizadas, las últimas actualizaciones, y finalmente el gráfico del resumen de estado, en el cual anteriormente se podían visualizar las tareas pendientes, las tareas en curso y las completadas, pero actualmente solo se pueden visualizar todas ellas como completas.
 
-![][image7]
+<img width="886" height="642" alt="image" src="https://github.com/user-attachments/assets/5569e77f-70d1-4b35-b292-d8471c2b437a" />
 
 # 3\. Configuración de la conexión GitHub {#3.-configuración-de-la-conexión-github}
 
@@ -59,7 +59,7 @@ Existen **dos versiones** de cada repositorio, el \<\<oficial\>\> adherido a la 
 
 En cuanto al funcionamiento de cada microservicio, se conecta con su propia base de datos. A su vez, cada microservicio se comunica en base a peticiones HTTP con otros microservicios. Por último, el frontend se comunica con estos microservicios. Como “cerebro” entre estos microservicios se encuentra el Front End, que coordina la ejecución de estas peticiones y provee la interfaz gráfica al usuario.
 
-![][image8]
+<img width="513" height="364" alt="image" src="https://github.com/user-attachments/assets/ebe8e5d7-5ac9-4283-b65c-f90cced4ef4c" />
 
 Tras recibir el permiso de la organización para conectar Jira con nuestros repositorios asignados, el SM (Adrían Sanchez Galera) inició la rama develop para cada una, se le aplicó las protecciones a MAIN y DEVELOP, y se fue iniciando cada uno de los sprints, adjuntando los commits realizados de los repositorios privados a los de la organización, usando una nomenclatura compatible con los SMARTCOMMITS para poder enlazarlos a su vez con los de Jira.
 
