@@ -127,3 +127,33 @@
 
   Esta sesión fue dedicada a continuar con el desarrollo del proyecto y se planteó el inicio de la subida de cada tarea de los sprints. En esta sesión se trabajó principalmente trata de errores y bugs presentes en el código, sobre todo en zonas de conexión Front End-microservicios.  
 
+
+## Sesión 10 \- 26/11/2025
+
+* **Integrantes presentes:**
+
+  * David de Miguel Palomino  
+  * Adrián Sánchez Galera  
+  * Carmen Torres Oliva  
+  * José Manuel de Torres Domínguez  
+  * Samuel Monasterio Pérez
+
+* **Actividades realizadas durante la sesión:**
+
+  Esta sesión fue dedicada a iniciar con la práctica de SonarQube (Cloud), aprendiendo los conceptos básicos sobre la generación y uso de un proyecto en dicha plataforma al conectarlo a GitHub, iniciando así la conexión y configuración del entorno, creando los forks de los repositorios y distribuyendo el trabajo a realizar en el grupo.
+
+
+## Sesión 11 \- 3/12/2025
+
+* **Integrantes presentes:**
+
+  * David de Miguel Palomino  
+  * Adrián Sánchez Galera  
+  * Carmen Torres Oliva  
+  * José Manuel de Torres Domínguez  
+  * Samuel Monasterio Pérez
+
+* **Actividades realizadas durante la sesión:**
+
+  Al igual que en la sesión anterior, se ha continuado con el desarrollo de los distintos commits de cada uno de los repositorios, generando las gráficas de SonarQube (Cloud), solucionando las distintas “issues” indicadas en la web al realizar el commit en cada uno de los repositorios.
+
