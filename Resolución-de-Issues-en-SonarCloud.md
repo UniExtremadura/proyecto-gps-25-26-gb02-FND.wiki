@@ -7,7 +7,9 @@ En esta sección dedicada a la entrega 4º de la asignatura se recogen los resul
 > Los enlaces a continuación son a estos repositorios personales públicos.
 
 Repositorio del frontend (FND)  
-	
+[FND GitHub](https://github.com/Driox07/proyecto-gps-25-26-gb02-FND-SonarCloud)  
+[FND SonarCloud](https://sonarcloud.io/project/overview?id=Driox07_proyecto-gps-25-26-gb02-FND-SonarCloud)  
+
 Repositorio Sesiones y Usuarios (SYU)  
 [SYU GitHub](https://github.com/Driox07/proyecto-gps-25-26-gb02-SYU-SonarCloud)  
 [SYU SonarCloud](https://sonarcloud.io/project/overview?id=Driox07_proyecto-gps-25-26-gb02-SYU-SonarCloud)  
@@ -29,7 +31,23 @@ Repositorio Proveedor de Tracks (PT)
 [PT SonarCloud](https://sonarcloud.io/project/overview?id=sKaiZk_proyecto-gps-25-26-gb02-PT-SonarCloud)  
 
 # 2\. SonarCloud de Frontend (FND)  
+El estado inicial del proyecto, al momento de realizar la integración de SonarCloud era el siguiente:
+<img width="365" height="187" alt="image" src="https://github.com/user-attachments/assets/f0fb085d-3321-47a6-b183-c91eba292e85" />
 
+## 1. Severidad alta: Define a constant instead of duplicating this literal...
+Este problema se reporta repetidas veces en todo el código debido a que en lugar de crear constantes con los mensajes de error o información que se repetirán con frecuencia para poder referenciarlas, se repiten una y otra vez.
+<img width="1124" height="138" alt="image" src="https://github.com/user-attachments/assets/949b0a05-b85c-4967-a6e1-19f38ac7bf5c" />
+
+Se ha solucionado mediante la creación de una clase en la que se definen constantes con los mensajes de error que se repetirán de forma habitual, y sustituyendo los literales duplicados por referencias a estas constantes.
+<img width="866" height="631" alt="image" src="https://github.com/user-attachments/assets/f621b971-dca3-4a1b-a507-b72882d269e5" />
+
+Tras realizar el cambio en la rama **hot-fix/define-constants-instead-of-duplicating-literals**, los resultados son los siguientes:
+<img width="1116" height="136" alt="image" src="https://github.com/user-attachments/assets/07e348b1-5eda-43c2-bbc1-5bac679e146b" />
+Se han solucionado 22 problemas y han aparecido 11 nuevos.
+
+## Descenso en el gráfico
+<img width="652" height="575" alt="image" src="https://github.com/user-attachments/assets/b1dff11f-a747-40c4-a915-7516474f1f1b" />
+Se puede ver que tras arreglar ese problema, el gráfico de **issues** ha comenzado a bajar.
 
 # 3\. SonarCloud de Sesiones y Usuarios (SYU)
 Para cada issue resuelta se ha creado una rama llamada **hot-fix/\<nombre-del-issue\>** en la cual se han realizado los cambios necesarios para solucionar dicho problema. Al commit realizado para solucionar el problema se le da como descripción la dada por SonarQube al analizar el código. Por ejemplo: “*Use try-with-resources or close this "PreparedStatement" in a "finally" clause.*“
