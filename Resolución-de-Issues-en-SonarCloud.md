@@ -340,7 +340,7 @@ Después, a cada rama se le hará merge con main mediante merge –no-ff. Con es
 <img width="666" height="620" alt="2" src="https://github.com/user-attachments/assets/b323ee44-9b2f-4c84-afff-3fe1828beccd" />
 
 
-**Primer issue: Rename function “dbConectar” to match the regular expression ^\[a-z\_\]\[a-z0-9\_\]\*$.**  
+## Primer issue: Rename function “dbConectar” to match the regular expression ^\[a-z\_\]\[a-z0-9\_\]\*$.  
 <img width="672" height="222" alt="3" src="https://github.com/user-attachments/assets/29ea01f5-d4a5-4ab4-8364-86ab54d7f5c2" />
 
 El problema  aquí era que un par de funciones en el archivo db\_connection.py no seguían las convenciones de nombres correctas para python. 
@@ -353,7 +353,7 @@ Al ser problemas similares, se aprovechó este issue para solucionar la función
 <img width="1141" height="177" alt="6" src="https://github.com/user-attachments/assets/6f1e1298-b49c-4b35-b485-ebc85d0aa656" />
 
 
-**Segundo issue: Revoke and change this password, as it is compromised.**
+## Segundo issue: Revoke and change this password, as it is compromised.
 
 <img width="730" height="224" alt="7" src="https://github.com/user-attachments/assets/6301227a-a39d-4f2b-a486-e00aaa22a1ee" />
 
@@ -364,7 +364,6 @@ Primeramente, se creó la rama hotfix/revoke-and-change-password y se instaló p
 
 Después de eso, se crea un fichero .env que será el entorno del que se obtienen las credenciales.  
 <img width="265" height="190" alt="9" src="https://github.com/user-attachments/assets/e930cd8e-a00b-4a09-a9d6-b7bde556fe5c" />
-
 
 Y, finalmente, se modifica el código para acomodarlas.
 
@@ -377,7 +376,7 @@ Como se puede observar, este problema levantó 1 nuevo, aunque resultó ser uno 
 <img width="1151" height="316" alt="12" src="https://github.com/user-attachments/assets/6118d8c7-bf01-45f1-82cf-8fa963b39a5c" />
 
 
-**Tercer issue: Return a value of type "connection" instead of "NoneType" or update function "db\_conectar" type hint.**
+## Tercer issue: Return a value of type "connection" instead of "NoneType" or update function "db\_conectar" type hint.
 
 Ya que la aplicación vio prudente notificar este error dos veces, se procedió con su resolución para no dejar la anterior tareas a medias. Se creó la rama hotfix/return-value-type-connection para hacerlo.
 
@@ -393,7 +392,7 @@ Con esto se hizo merge a main y finalmente se resolvieron ambos problemas.
 
 <img width="1153" height="187" alt="16" src="https://github.com/user-attachments/assets/63b7b911-87fb-44a3-816d-9c4c7bb68589" />
 
-**Cuarto issue: Provide a value for field "artistId" & Provide a value for field "songId"**  
+## Cuarto issue: Provide a value for field "artistId" & Provide a value for field "songId" 
 
 <img width="530" height="188" alt="17" src="https://github.com/user-attachments/assets/1225901f-01e4-4192-a84e-daf0ec577a1c" />
 
@@ -410,7 +409,7 @@ Para resolverlo, lo único que se necesitó hacer fue cambiar artist\_id=56 por 
 <img width="1175" height="192" alt="20" src="https://github.com/user-attachments/assets/98bf5e42-e1da-420f-a472-72701d03f66f" />
 
 
-**Quinto issue: Define a constant instead of duplicating this literal "Internal server error" 6 times.**
+## Quinto issue: Define a constant instead of duplicating this literal "Internal server error" 6 times.
 
 <img width="658" height="222" alt="21" src="https://github.com/user-attachments/assets/6c065cc2-a876-4852-a5c7-32793f188456" />
 
@@ -430,7 +429,7 @@ Debido a que había un error similar en statistics\_controller.py, se optó por 
 
 <img width="1138" height="180" alt="25" src="https://github.com/user-attachments/assets/2d573df8-6cd4-4ae6-b562-c936acc10db0" />
 
-**Resultado**
+## Resultado
 
 Al final del ejercicio, obtenemos una reducción de 11 issues, que se ven reflejados en el sector de Actions de GitHub y en la sección Activity del proyecto.
 
