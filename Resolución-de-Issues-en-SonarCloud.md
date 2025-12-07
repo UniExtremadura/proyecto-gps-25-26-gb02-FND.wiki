@@ -1,25 +1,43 @@
-# 1\. Resultados de SonarQube
+# 1\. Introducción
+En esta sección dedicada a la entrega 4º de la asignatura se recogen los resultados generados por cada uno de los microservicios analizados usando la plataforma de análisis de código, SonarQube, así como los distintos _commits_ realizados y la evolución de sus estadísticas de _issues_ a lo largo de las ediciones y parches agregados al código base. Para cada uno de los microservicios se adjuntan además los enlaces de los distintos repositorios usados para cada _fork_ usado.  
 
-A continuación se recogen los resultados generados por cada uno de los microservicios analizados con la web SonarQube, los distintos commits realizados y la evolución de sus gráficas respecto al inicio. Junto a ellas, se comparten los enlaces de los distintos repositorios usados para cada Fork.
+> [!WARNING] 
+> Nótese que, para poder tener la versión más reciente del código en Github, se ha subido un nuevo conjunto de repositorios públicos en el directorio de la Universidad de Extremadura con el mismo nombre que el anterior en combinación con el sufijo _"-SonarCloud"_. De estos repositorios con la base más reciente se ha entonces _forkeado_ el código a un repositorio personal público en la cuenta de cada uno de los integrantes del grupo.  
+>  
+> Los enlaces a continuación son a estos repositorios personales públicos.
 
 Repositorio del frontend (FND)  
 	
-
 Repositorio Sesiones y Usuarios (SYU)
 
 Repositorio Temas y Artistas (TYA)  
-	
 
 Repositorio Recomendaciones y Estadísticas (RYE)
 
 Repositorio Tienda y Pasarela de Pago (TPP)  
 	
-
 Repositorio Proveedor de Tracks (PT)  
 [https://github.com/sKaiZk/proyecto-gps-25-26-gb02-PT-SonarCloud](https://github.com/sKaiZk/proyecto-gps-25-26-gb02-PT-SonarCloud)
 
-Enlace a SonarQube (PT)	
+Enlace a SonarQube (PT)  
 [https://sonarcloud.io/project/overview?id=sKaiZk\_proyecto-gps-25-26-gb02-PT-SonarCloud](https://sonarcloud.io/project/overview?id=sKaiZk_proyecto-gps-25-26-gb02-PT-SonarCloud)
+
+# 2\. SonarCloud de Frontend (FND)
+
+
+# 3\. SonarCloud de Sesiones y Usuarios (SYU)
+
+
+# 4\. SonarCloud de Temas y Artistas (TYA)
+
+
+# 5\. SonarCloud de Proveedor de Tracks (PT)
+
+
+# 6\. SonarCloud de Recomendaciones y Estadísticas (RYE)
+
+
+# 7\. SonarCloud de Proveedor de Tracks (PT)
 
 Primer Commit PT:  
 	En el primer commit se ha solucionado la issue “[Rename function "dbConectar" to match the regular expression](https://github.com/sKaiZk/proyecto-gps-25-26-gb02-PT-SonarCloud/commit/4a1ed9df9882bd950328b1c92c6b490c680e1f6b)”, solucionando a la vez aquellos casos para “dbDesconectar”, obteniendo los siguientes resultados.  
