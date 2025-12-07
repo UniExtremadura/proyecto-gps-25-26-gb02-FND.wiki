@@ -11,20 +11,18 @@ Repositorio del frontend (FND)
 Repositorio Sesiones y Usuarios (SYU)
 
 Repositorio Temas y Artistas (TYA)  
+[TYA GitHub](https://github.com/PiporGames/proyecto-gps-25-26-TYA-SonarCloud)  
+[TYA SonarCloud](https://sonarcloud.io/project/overview?id=PiporGames_proyecto-gps-25-26-TYA-SonarCloud)  
 
 Repositorio Recomendaciones y Estadísticas (RYE)
 
 Repositorio Tienda y Pasarela de Pago (TPP)
-[https://github.com/dmiguelp/proyecto-gps-25-26-gb02-TPP-SonarCloud](https://github.com/dmiguelp/proyecto-gps-25-26-gb02-TPP-SonarCloud)
-
-Enlace a SonarQube (TPP)
-[https://sonarcloud.io/project/overview?id=dmiguelp_proyecto-gps-25-26-gb02-TPP-SonarCloud](https://sonarcloud.io/project/overview?id=dmiguelp_proyecto-gps-25-26-gb02-TPP-SonarCloud)
+[TPP GitHub](https://github.com/dmiguelp/proyecto-gps-25-26-gb02-TPP-SonarCloud)
+[TPP SonarCloud](https://sonarcloud.io/project/overview?id=dmiguelp_proyecto-gps-25-26-gb02-TPP-SonarCloud)
 
 Repositorio Proveedor de Tracks (PT)  
-[https://github.com/sKaiZk/proyecto-gps-25-26-gb02-PT-SonarCloud](https://github.com/sKaiZk/proyecto-gps-25-26-gb02-PT-SonarCloud)
-
-Enlace a SonarQube (PT)  
-[https://sonarcloud.io/project/overview?id=sKaiZk\_proyecto-gps-25-26-gb02-PT-SonarCloud](https://sonarcloud.io/project/overview?id=sKaiZk_proyecto-gps-25-26-gb02-PT-SonarCloud)
+[PT GitHub](https://github.com/sKaiZk/proyecto-gps-25-26-gb02-PT-SonarCloud)  
+[PT SonarCloud](https://sonarcloud.io/project/overview?id=sKaiZk_proyecto-gps-25-26-gb02-PT-SonarCloud)  
 
 # 2\. SonarCloud de Frontend (FND)
 
