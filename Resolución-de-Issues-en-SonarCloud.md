@@ -32,12 +32,77 @@ Enlace a SonarQube (PT)
 # 3\. SonarCloud de Sesiones y Usuarios (SYU)
 
 
-# 4\. SonarCloud de Temas y Artistas (TYA)
+# 4\. SonarCloud de Temas y Artistas (TYA)  
+Inicialmente la salud del repositorio reportado por SonarCloud es la siguiente:  
+<img width="1188" height="795" alt="image" src="https://github.com/user-attachments/assets/cd75ebc7-de71-4c4e-9779-9ca8cf382ce9" />
+> [!NOTE] 
+> La reducción de _issues_ que se puede notar en la gráfica inicial es fruto de una previa limpieza del repositorio, eliminando los tests de la API basados en Python, entre otras especificaciones, esquemas SQL y documentación adicional.  
+>  
+> El _commit_ de la limpieza se encuentra es el siguiente:  
+> [Commit 741c87988b0430ace78091477487760a425e3418](https://github.com/UniExtremadura/proyecto-gps-25-26-TYA-SonarCloud/commit/741c87988b0430ace78091477487760a425e3418)  
+  
+He escogido los 4 primeros _issues_ más importantes marcados en el reporte de salud de SonarCloud y me he dispuesto a parchearlos:  
+
+## _Issue_ 1: Avoid expanding secrets in a run block
+Esto no es un _issue_ como tal, sino un problema de seguridad crítico, catalogado como _issue_ de categoría _Low_. Aparentemente el script de compilación de .NET de SonarCloud viene con problemas de seguridad, lo cual es _curioso_, por decirlo de alguna manera.  
+<img width="1165" height="609" alt="image" src="https://github.com/user-attachments/assets/5ba1951d-f8f2-469c-9d87-86e6e04fe749" />
+Se han corregido los problemas actualizando el código para evitar este fallo.  
+<img width="1304" height="207" alt="image" src="https://github.com/user-attachments/assets/77af585a-9ec6-4f16-b749-fb3d1e4dce26" />
+Y tras el análisis de SonarCloud, se procede al merge correcto con la rama MAIN.  
+<img width="944" height="604" alt="image" src="https://github.com/user-attachments/assets/e307e866-e40c-4fe3-a4c5-360b0c07bd67" />
+> [!NOTE] 
+> Rama del _issue_: [SonarCloud-ISSUE-1-Security-Hotspot](https://github.com/PiporGames/proyecto-gps-25-26-TYA-SonarCloud/tree/SonarCloud-ISSUE-1-Security-Hotspot)
+
+## _Issue_ 2: Switch this use of the '+' operator to the '&'.  
+Este _issue_ de mantenibilidad categoría _High_ indica que se debería usar `&` en vez de `+` para concatenar Strings.  
+Esto es porque `&`, a parte de concatenar, realiza una conversión a _string_ para cada uno de las variables presentes en la concatenación de forma automática, si es posible.  
+El operador `+` no realiza esta conversión automática.  
+<img width="580" height="235" alt="image" src="https://github.com/user-attachments/assets/9c83904e-f3ef-489b-8ab2-8ae16d08a6ac" />  
+<img width="1180" height="215" alt="image" src="https://github.com/user-attachments/assets/ba4b3f5f-52da-48df-a10b-ee16eb30b5fb" />  
+He corregido todas las instancias de este error en el programa y, tras el análisis de SonarCloud, se procede al merge correcto con la rama MAIN.  
+<img width="947" height="666" alt="image" src="https://github.com/user-attachments/assets/b11de73f-c463-48c2-a94c-a2ef416381b0" />
+> [!NOTE] 
+> Rama del _issue_: [SonarCloud-ISSUE-2-Switch-this-use-of-the-+-operator-to-the-&](https://github.com/PiporGames/proyecto-gps-25-26-TYA-SonarCloud/tree/SonarCloud-ISSUE-2-Switch-this-use-of-the-%2B-operator-to-the-%26)
+
+## _Issue_ 3: Configure 'Option Strict On' for assembly 'tya'
+Este _issue_ de mantenibilidad categoría _Medium_ indica que se debe activar la opción de _casteo_ estricto en Visual Basic .NET.
+Esto es debido a que, de otra forma, se permitiría el uso indebido de variables sin asignación aparente de un tipo, lo cual podría permitir el escenario de que una variable tuviese un valor no válido para castear en el momento de ejecución.  
+<img width="1158" height="495" alt="image" src="https://github.com/user-attachments/assets/ec2c0ab4-8487-4b15-b9a4-58910a8f1411" />  
+Añado la corrección necesaria (y confirmo que compila bien)  
+<img width="955" height="404" alt="image" src="https://github.com/user-attachments/assets/b9a594be-f69e-4166-8482-f29fe9259005" />  
+<img width="914" height="312" alt="image" src="https://github.com/user-attachments/assets/adcf9725-b57d-489c-9978-4483c8da0d26" />  
+Y tras el análisis de SonarCloud... Falla.  
+<img width="961" height="550" alt="image" src="https://github.com/user-attachments/assets/f9662673-96d6-41b8-aa5f-af4db0f23a86" />  
+Aquí SonarCloud le apeteció AHORA analizar la contraseña de la conexión con la base de datos. El servidor está localizado en una red VPN privada, por lo que no es un riesgo de seguridad. No es un riesgo de seguridad como tal, pero hace que falle el proyecto. Se procede al merge correcto con la rama MAIN y lo corregiremos más adelante si vuelve a salir el problema.  
+
+> [!NOTE] 
+> Rama del _issue_: [SonarCloud-ISSUE-3-Configure-Option-Strict-On-for-assembly-tya](https://github.com/PiporGames/proyecto-gps-25-26-TYA-SonarCloud/tree/SonarCloud-ISSUE-3-Configure-Option-Strict-On-for-assembly-tya)  
+
+## _Issue_ 4: "password" detected here, make sure this is not a hard-coded credential.
+Este _issue_ de autenticación categoría _High_ indica que se han encontrado credenciales _hardcodeadas_ en el código.  
+Esto ocurre para el _String_ de conexión con la base de datos. No es realmente un problema grave, pues como hemos mencionado antes, realmente no es un riesgo para la seguridad en nuestro caso, pero aún así podemos adoptar medidas de seguridad más eficaces para futuros usos que se le pueda dar a este software.  
+<img width="1189" height="686" alt="image" src="https://github.com/user-attachments/assets/745fa76b-3a4f-4ac7-a5dd-f142e38e4ded" />  
+Para corregir esto, cambio la lógica del programa y muevo las credenciales a un archivo diferente que no se sube al repositorio, pero del que se hace referencia desde el programa. También añado un archivo de configuración de ejemplo.  
+<img width="1393" height="700" alt="image" src="https://github.com/user-attachments/assets/8213be6a-fc6c-43c1-9d99-9aaa7bab40d1" />  
+<img width="1385" height="837" alt="image" src="https://github.com/user-attachments/assets/f545127c-8f8d-4381-8a5e-2864719b40e9" />  
+<img width="662" height="335" alt="image" src="https://github.com/user-attachments/assets/9819a356-45ae-4ced-8cfa-7ae2876cb441" />  
+Tras el análisis de SonarCloud, se procede al merge correcto con la rama MAIN.  
+<img width="946" height="668" alt="image" src="https://github.com/user-attachments/assets/1bdcc422-abb1-438f-a06d-95af12536fd3" />  
+
+> [!NOTE] 
+> Rama del _issue_: [SonarCloud-ISSUE-4-password-detected-here-make-sure-this-is-not-a-hard-coded-credential](https://github.com/PiporGames/proyecto-gps-25-26-TYA-SonarCloud/tree/SonarCloud-ISSUE-4-password-detected-here-make-sure-this-is-not-a-hard-coded-credential)
+
+## Resultado final
+La salud del proyecto una vez terminado las ediciones es la siguiente:  
+<img width="1169" height="802" alt="image" src="https://github.com/user-attachments/assets/4806bdd2-89dd-4966-8d68-27e01b0e36ce" />  
+Como se puede ver en la imagen, el proyecto está sano. Se han arreglado problemas importantes de seguridad y otros problemas menores.  
+En la gráfica podemos ver que los _issues_ bajan cuando hacemos los parches. Omitiendo el primer salto, que es al eliminar los archivos de depuración, documentación, etc. nos posicionamos en 162 _issues_. Después de aplicar los 4 parches, nos quedamos con 155 _issues_.  
+Dando un total de 8 _issues_ resueltas + 1 _issue_ nuevo (véase merge de parche 4) = 7 _issues_ arreglados.
+> [!IMPORTANT] 
+> Puesto que los test de unidad no son obligatorios en esta asignatura, se han desactivado como requerimiento obligatorio en el cómputo de la salud de SonarCloud. De otra forma, SonarCloud reportaría que el proyecto no está listo debido a fallos de cobertura de código.
 
 
 # 5\. SonarCloud de Tienda y Pasarela de Pago (TPP)
-
-TPP
 
 Para cada issue resuelta se ha creado una rama llamada `hotfix/"nombre-issue"` y se han realizado los commits pertinentes con su merge `--no-ff` correspondiente a la rama main. Cada mensaje escrito consta de `"fix: [descripción]"`.
 
