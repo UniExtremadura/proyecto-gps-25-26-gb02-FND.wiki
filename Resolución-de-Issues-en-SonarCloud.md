@@ -8,25 +8,25 @@ En esta sección dedicada a la entrega 4º de la asignatura se recogen los resul
 
 Repositorio del frontend (FND)  
 	
-Repositorio Sesiones y Usuarios (SYU)
-[SYU GitHub](https://github.com/Driox07/proyecto-gps-25-26-gb02-SYU-SonarCloud)
-[SYU SonarCloud](https://sonarcloud.io/project/overview?id=Driox07_proyecto-gps-25-26-gb02-SYU-SonarCloud)
+Repositorio Sesiones y Usuarios (SYU)  
+[SYU GitHub](https://github.com/Driox07/proyecto-gps-25-26-gb02-SYU-SonarCloud)  
+[SYU SonarCloud](https://sonarcloud.io/project/overview?id=Driox07_proyecto-gps-25-26-gb02-SYU-SonarCloud)  
 
 Repositorio Temas y Artistas (TYA)  
 [TYA GitHub](https://github.com/PiporGames/proyecto-gps-25-26-TYA-SonarCloud)  
 [TYA SonarCloud](https://sonarcloud.io/project/overview?id=PiporGames_proyecto-gps-25-26-TYA-SonarCloud)  
 
-Repositorio Recomendaciones y Estadísticas (RYE)
+Repositorio Recomendaciones y Estadísticas (RYE)  
 
-Repositorio Tienda y Pasarela de Pago (TPP)
-[TPP GitHub](https://github.com/dmiguelp/proyecto-gps-25-26-gb02-TPP-SonarCloud)
-[TPP SonarCloud](https://sonarcloud.io/project/overview?id=dmiguelp_proyecto-gps-25-26-gb02-TPP-SonarCloud)
+Repositorio Tienda y Pasarela de Pago (TPP)  
+[TPP GitHub](https://github.com/dmiguelp/proyecto-gps-25-26-gb02-TPP-SonarCloud)  
+[TPP SonarCloud](https://sonarcloud.io/project/overview?id=dmiguelp_proyecto-gps-25-26-gb02-TPP-SonarCloud)  
 
 Repositorio Proveedor de Tracks (PT)  
 [PT GitHub](https://github.com/sKaiZk/proyecto-gps-25-26-gb02-PT-SonarCloud)  
 [PT SonarCloud](https://sonarcloud.io/project/overview?id=sKaiZk_proyecto-gps-25-26-gb02-PT-SonarCloud)  
 
-# 2\. SonarCloud de Frontend (FND)
+# 2\. SonarCloud de Frontend (FND)  
 
 
 # 3\. SonarCloud de Sesiones y Usuarios (SYU)
