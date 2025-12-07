@@ -37,11 +37,11 @@ Enlace a SonarQube (PT)
 
 # 5\. SonarCloud de Tienda y Pasarela de Pago (TPP)
 
-## TPP
+TPP
 
 Para cada issue resuelta se ha creado una rama llamada `hotfix/"nombre-issue"` y se han realizado los commits pertinentes con su merge `--no-ff` correspondiente a la rama main. Cada mensaje escrito consta de `"fix: [descripción]"`.
 
-### Análisis Inicial
+Análisis Inicial
 
 En el primer análisis el proyecto estaba en el siguiente estado:
 
@@ -51,7 +51,7 @@ _Figura X. 35 issues en primer análisis_
 
 ---
 
-## Primer Commit TPP
+Primer Commit TPP
 
 ![Figura X. Primera issue solucionada](<img width="886" height="326" alt="image" src="https://github.com/user-attachments/assets/7b694248-339f-4a0f-a28b-6c06133a92a3" />)
 
@@ -71,7 +71,7 @@ Con esto finaliza el primer "issue" para TPP, pasando de igual forma a los demá
 
 ---
 
-## Segundo Commit TPP
+Segundo Commit TPP
 
 Se ha creado la rama `hotfix/Add-replacement-fields-or-use-a-normal-string-instead-of-an-f-string`. En el segundo commit se ha solucionado la issue **"Add replacement fields or use a normal string instead of an f-string"**.
 
@@ -89,7 +89,7 @@ Había varias issues iguales con este nombre, así que se resolvieron varias de 
 
 ---
 
-## Tercer Commit TPP
+Tercer Commit TPP
 
 Se ha creado la rama `hotfix/Define-a-constant-instead-of-duplicating-this-literal`. En el tercer commit se ha solucionado la issue **"Define a constant instead of duplicating this literal \"Error al conectar con la base de datos\""**.
 
@@ -103,7 +103,7 @@ _Figura X. Análisis de SonarQube después del tercer Commit para PT._
 
 ---
 
-## Cuarto Commit TPP
+Cuarto Commit TPP
 
 Se ha creado la rama `hotfix/Return-a-value-of-type-connection`. En el cuarto commit se ha solucionado la issue **"Return a value of type \"connection\" instead of \"NoneType\" or update function \"db_conectar\" return type hint"**.
 
@@ -116,7 +116,7 @@ _Figura X. Análisis de SonarQube después del cuarto Commit para TPP._
 
 ---
 
-## Resultado Final
+Resultado Final
 
 A continuación, se muestra la gráfica final, detallando el instante antes de resolver las issues, y después de resolverlas:
 
@@ -148,7 +148,7 @@ _Figura X. Actions ejecutadas al realizar los commits sobre TPP._
 
 ---
 
-## Resumen
+Resumen
 
 - **Issues iniciales:** 35
 - **Issues resueltas:** 14
