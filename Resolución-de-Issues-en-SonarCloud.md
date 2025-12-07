@@ -17,6 +17,8 @@ Repositorio Temas y Artistas (TYA)
 [TYA SonarCloud](https://sonarcloud.io/project/overview?id=PiporGames_proyecto-gps-25-26-TYA-SonarCloud)  
 
 Repositorio Recomendaciones y Estadísticas (RYE)  
+[RYE GitHub](https://github.com/Plumiel/proyecto-gps-25-26-gb02-RYE-SonarCloud)  
+[RYE SonarCloud](https://sonarcloud.io/project/overview?id=Plumiel_proyecto-gps-25-26-gb02-RYE-SonarCloud)  
 
 Repositorio Tienda y Pasarela de Pago (TPP)  
 [TPP GitHub](https://github.com/dmiguelp/proyecto-gps-25-26-gb02-TPP-SonarCloud)  
@@ -330,6 +332,111 @@ Resumen
 
 
 # 6\. SonarCloud de Recomendaciones y Estadísticas (RYE)
+ 
+Cada issue se ha resuelto en una rama que sigue la nomenclatura “hotfix/\<nombre-del-issue\>”. En cada rama, cada commit se llamará “fix: \<nombre-del-issue\>”.  
+Después, a cada rama se le hará merge con main mediante merge –no-ff. Con estas convenciones en cuenta, se prosigue a la resolución de los problemas. 
+
+<img width="1110" height="193" alt="1" src="https://github.com/user-attachments/assets/c5b6f3ab-1c08-49c2-a745-238b77d6436b" />
+<img width="666" height="620" alt="2" src="https://github.com/user-attachments/assets/b323ee44-9b2f-4c84-afff-3fe1828beccd" />
+
+
+**Primer issue: Rename function “dbConectar” to match the regular expression ^\[a-z\_\]\[a-z0-9\_\]\*$.**  
+<img width="672" height="222" alt="3" src="https://github.com/user-attachments/assets/29ea01f5-d4a5-4ab4-8364-86ab54d7f5c2" />
+
+El problema  aquí era que un par de funciones en el archivo db\_connection.py no seguían las convenciones de nombres correctas para python. 
+<img width="1104" height="214" alt="4" src="https://github.com/user-attachments/assets/4d43996f-2a20-4ecd-9b65-8a3366e0710e" />
+  
+Para arreglarlo, lo único que había que hacer era cambiar el nombre de la función de dbConectar a db\_conectar. Se creó la rama hotfix/rename-function-dbconectar para hacerlo.  
+Al ser problemas similares, se aprovechó este issue para solucionar la función dbDesconectar de la misma manera. Tras renombrar y cambiar los nombres donde era necesario, se hizo commit y merge a la rama principal, solventando así el primer problema.
+
+<img width="429" height="160" alt="5" src="https://github.com/user-attachments/assets/ee2795e8-94d3-49f9-be5f-b487d320258f" />
+<img width="1141" height="177" alt="6" src="https://github.com/user-attachments/assets/6f1e1298-b49c-4b35-b485-ebc85d0aa656" />
+
+
+**Segundo issue: Revoke and change this password, as it is compromised.**
+
+<img width="730" height="224" alt="7" src="https://github.com/user-attachments/assets/6301227a-a39d-4f2b-a486-e00aaa22a1ee" />
+
+El problema en este segundo issue es que ve como un problema de seguridad que la clave de la base de datos esté integrada en el código. Para solucionarlo, SonarQube sugirió obtener el dato del entorno, así que se trató de solucionar por esa ruta.   
+Primeramente, se creó la rama hotfix/revoke-and-change-password y se instaló python-dotenv para poder emplear el entorno.  
+<img width="551" height="108" alt="8" src="https://github.com/user-attachments/assets/b016a1be-f699-4db4-bb45-bf6b7b04f109" />
+
+
+Después de eso, se crea un fichero .env que será el entorno del que se obtienen las credenciales.  
+<img width="265" height="190" alt="9" src="https://github.com/user-attachments/assets/e930cd8e-a00b-4a09-a9d6-b7bde556fe5c" />
+
+
+Y, finalmente, se modifica el código para acomodarlas.
+
+<img width="493" height="431" alt="10" src="https://github.com/user-attachments/assets/e3c4286c-5499-4c4a-a1dc-adb3be249320" />
+
+Una vez realizado, se hizo merge a main. 
+Como se puede observar, este problema levantó 1 nuevo, aunque resultó ser uno que ya estaba ahí desde antes y que simplemente se “duplicó” al reescribir el archivo y duplicar return None.
+
+<img width="1141" height="188" alt="11" src="https://github.com/user-attachments/assets/778dd389-2bc7-43a9-b705-096b5683fbfc" />
+<img width="1151" height="316" alt="12" src="https://github.com/user-attachments/assets/6118d8c7-bf01-45f1-82cf-8fa963b39a5c" />
+
+
+**Tercer issue: Return a value of type "connection" instead of "NoneType" or update function "db\_conectar" type hint.**
+
+Ya que la aplicación vio prudente notificar este error dos veces, se procedió con su resolución para no dejar la anterior tareas a medias. Se creó la rama hotfix/return-value-type-connection para hacerlo.
+
+<img width="703" height="264" alt="13" src="https://github.com/user-attachments/assets/7472f85d-cd80-4967-865b-cc0e586fae2b" />
+
+
+Este problema era un poco más complicado, ya que el código estaba preparado para que, si connection era None, se disparasen las alarmas del código. Para arreglarlo, y que cumpliese con la petición del método, se optó por eliminar “None” de los retornos del método y lanzar errores.  
+Para que en el código no hubiese problemas, se inicializó connection \= None antes de cada intento de acceso a la base de datos de modo que, si fallase la conexión, saltase la excepción.  
+<img width="693" height="378" alt="14" src="https://github.com/user-attachments/assets/51784fd6-2781-4846-a05c-051e9bba7c88" />
+<img width="416" height="222" alt="15" src="https://github.com/user-attachments/assets/53226677-6d66-4615-a376-c9cbe9d500f3" />
+
+Con esto se hizo merge a main y finalmente se resolvieron ambos problemas.
+
+<img width="1153" height="187" alt="16" src="https://github.com/user-attachments/assets/63b7b911-87fb-44a3-816d-9c4c7bb68589" />
+
+**Cuarto issue: Provide a value for field "artistId" & Provide a value for field "songId"**  
+
+<img width="530" height="188" alt="17" src="https://github.com/user-attachments/assets/1225901f-01e4-4192-a84e-daf0ec577a1c" />
+
+Este apartado tratará dos errores similares, encontrados en el archivo test\_statistics\_controller.py. Con fin de unificarlos, se realiza en la rama hotfix/provide-value-artistId-songId  
+<img width="1142" height="325" alt="18" src="https://github.com/user-attachments/assets/cfc2a65b-7086-4c07-8390-2387ec74bb27" />
+
+
+El problema reside en la discordancia entre la nomenclatura del valor que se pide, artistId, y el valor que se le ofrece, artist\_id.  
+<img width="586" height="127" alt="19" src="https://github.com/user-attachments/assets/e9bab8cb-a6f9-4591-90ac-f28f1fda2703" />
+
+
+Para resolverlo, lo único que se necesitó hacer fue cambiar artist\_id=56 por artistId=56. Igual para songId.
+
+<img width="1175" height="192" alt="20" src="https://github.com/user-attachments/assets/98bf5e42-e1da-420f-a472-72701d03f66f" />
+
+
+**Quinto issue: Define a constant instead of duplicating this literal "Internal server error" 6 times.**
+
+<img width="658" height="222" alt="21" src="https://github.com/user-attachments/assets/6c065cc2-a876-4852-a5c7-32793f188456" />
+
+
+Este problema era una cuestión de repetición de mensajes de error innecesaria. Para resolverla, tan sólo se tenía que definir una constante y emplearla donde fuese necesaria; en este caso, en el archivo history\_controller.py.  
+Ya que este error se repite de nuevo en otros archivos, a esta rama se la llama hotfix/define-constant-internal-server-error-history
+
+Siguiendo la recomendación de SonarQube, se creó una única constante que poder poner en el mensaje, de manera que fuese más sencillo modificarlo.   
+<img width="227" height="230" alt="22" src="https://github.com/user-attachments/assets/33545dbd-f4ba-4d79-adba-6ee95489b9e5" />
+<img width="412" height="103" alt="23" src="https://github.com/user-attachments/assets/0ea68c0d-273f-45c2-a520-e466b5ec0f56" />
+
+
+Una vez acabado, se hace merge a main y queda resuelto el problema.  
+<img width="1129" height="170" alt="24" src="https://github.com/user-attachments/assets/64f33e6d-143e-423e-a6a4-d81cdd6a87ae" />
+
+Debido a que había un error similar en statistics\_controller.py, se optó por crear otra rama, hotfix/define-constant-internal-server-error-stats, y arreglarlo ahí también.
+
+<img width="1138" height="180" alt="25" src="https://github.com/user-attachments/assets/2d573df8-6cd4-4ae6-b562-c936acc10db0" />
+
+**Resultado**
+
+Al final del ejercicio, obtenemos una reducción de 11 issues, que se ven reflejados en el sector de Actions de GitHub y en la sección Activity del proyecto.
+
+<img width="1312" height="711" alt="26" src="https://github.com/user-attachments/assets/760c2359-2149-4ad5-a9cf-e776f7475375" />
+<img width="681" height="619" alt="27" src="https://github.com/user-attachments/assets/e1a02198-29a2-41f0-b1a8-a28a4db0842d" />
+<img width="1138" height="696" alt="28" src="https://github.com/user-attachments/assets/8380fa3c-841a-4f2a-bf16-c647d30599fa" />
 
 
 # 7\. SonarCloud de Proveedor de Tracks (PT)
