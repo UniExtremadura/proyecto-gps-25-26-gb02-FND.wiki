@@ -9,6 +9,8 @@ En esta sección dedicada a la entrega 4º de la asignatura se recogen los resul
 Repositorio del frontend (FND)  
 	
 Repositorio Sesiones y Usuarios (SYU)
+[SYU GitHub](https://github.com/Driox07/proyecto-gps-25-26-gb02-SYU-SonarCloud)
+[SYU SonarCloud](https://sonarcloud.io/project/overview?id=Driox07_proyecto-gps-25-26-gb02-SYU-SonarCloud)
 
 Repositorio Temas y Artistas (TYA)  
 [TYA GitHub](https://github.com/PiporGames/proyecto-gps-25-26-TYA-SonarCloud)  
@@ -28,7 +30,113 @@ Repositorio Proveedor de Tracks (PT)
 
 
 # 3\. SonarCloud de Sesiones y Usuarios (SYU)
+Para cada issue resuelta se ha creado una rama llamada **hot-fix/\<nombre-del-issue\>** en la cual se han realizado los cambios necesarios para solucionar dicho problema. Al commit realizado para solucionar el problema se le da como descripción la dada por SonarQube al analizar el código. Por ejemplo: “*Use try-with-resources or close this "PreparedStatement" in a "finally" clause.*“
 
+Una vez solucionado el problema en la rama creada para el propósito, se realiza un **merge \--no-ff** para llevar estos cambios a main. 
+
+Al realizar un primer análisis, sólo mostraba dos problemas repetidos varias veces, de tipo *blocker*. 
+
+<img width="583" height="309" alt="image" src="https://github.com/user-attachments/assets/46f21424-c820-4aa2-af6b-ec430d23b375" />
+
+El primero de ellos era:  
+*“*Use try-with-resources or close this "PreparedStatement" in a "finally" clause.“
+
+<img width="886" height="104" alt="image" src="https://github.com/user-attachments/assets/01cb0821-6a54-4f73-87da-d592ab486f90" />
+
+El segundo:
+
+*“Use try-with-resources or close this "Statement" in a "finally" clause.”*
+
+<img width="886" height="107" alt="image" src="https://github.com/user-attachments/assets/464efab8-c712-46be-a41a-a8ddb3054612" />
+
+Ambos estaban repetidos hasta haber un total de 39 problemas, por lo que se ha procedido a solucionar el primero de ellos.
+
+## 1. Blocker Issue: Use try-with-resources or close this "PreparedStatement" in a "finally" clause.
+
+Se ha solucionado en la rama *“hot-fix/close-prepared-statement-in-finally”*. Tras realizar el arreglo y hacer merge a la rama principal, se ha vuelto a analizar el proyecto, y han aparecido una gran cantidad de problemas de diversos tipos.
+
+<img width="453" height="225" alt="image" src="https://github.com/user-attachments/assets/471fd82a-11ae-49b7-a4cd-2f8b8b6898e6" /><img width="367" height="392" alt="image" src="https://github.com/user-attachments/assets/f89cc834-4c3a-4611-a6c0-5b63aff85feb" />
+
+Se puede ver que se incumplen tres condiciones importantes, y que además ahora existen muchos problemas nuevos.
+
+## 2. Blocker Issue: Use try-with-resources or close this "Statement" in a "finally" clause.
+
+Este problema es similar al primero resuelto, y se repite un total de xx veces a lo largo del código, la solución es tan sencilla como cerrar el *statement* en la cláusula *finally* durante las consultas a la base de datos en los *DAO* del proyecto.
+
+<img width="886" height="107" alt="image" src="https://github.com/user-attachments/assets/cab0e276-6570-4fbe-a049-464cde6786d6" />
+
+Tras realizar dicho cambio en la rama *“hot-fix/close-statement-in-finally”* se ha efectuado el *commit* con el mensaje del *issue* como descripción, y se ha hecho *merge* con main.
+
+Este *fix* ha dado como resultado:
+
+<img width="886" height="107" alt="image" src="https://github.com/user-attachments/assets/bdadf714-1310-49ce-a901-344b27378c74" />
+
+36 problemas solucionados, han surgido 6 nuevos.
+
+## 3. Blocker Issue: ResultSet indices start at 1\.
+
+Este problema, que se reporta 4 veces tiene origen en el mismo fichero, y se debe a que por error se ha utilizado el índice 0 para acceder a los resultados de una consulta, pero el índice de los resultados empieza por 1\.
+
+<img width="886" height="110" alt="image" src="https://github.com/user-attachments/assets/92f5b10d-a197-4bf4-818b-b1384d9a92d6" />
+
+Esto se soluciona sencillamente cambiando el 0 por un 1 en el código. Dicha solución se ha aplicado en la rama *“hot-fix/result-set-indices-start-at-1”*. Tras hacer el merge, se ha obtenido como resultado:
+
+<img width="886" height="107" alt="image" src="https://github.com/user-attachments/assets/aa6aa660-7c43-448c-8a93-84dcc6c5d87f" />
+
+Se han solucionado 4 problemas, y no han aparecido problemas nuevos.
+
+## 4. Blocker Issue: Change this code to not construct the path from user-controlled data.
+
+Este problema se reporta tres veces en el mismo fichero de código, el cual se encarga de gestionar las imágenes en base 64\.
+
+<img width="886" height="106" alt="image" src="https://github.com/user-attachments/assets/4d532908-7639-41a1-bfe9-eb3d3c081ff6" />
+
+El problema es que se pueden realizar *path-injections* en el nombre de usuario, que irían directos al método que se encarga de guardar la imagen del usuario usando su *username*, en el cuál podría existir dichos *path-injections*.
+
+La solución ha sido añadir un método que se encarga de *“sanear”* los nombres de usuario, para que en caso de entrar un nombre de usuario que podría causar problemas, este sea tratado de manera que no se de ningún tipo de perjuicio.
+
+<img width="886" height="99" alt="image" src="https://github.com/user-attachments/assets/312ba280-6c77-45c2-bfde-9ac74ec22b83" />
+
+Ahora cualquier nombre de usuario pasa por el *“saneador”* antes de utilizarse para construir directorios.
+
+Tras solucionar el problema en la rama *“hot-fix/not-construct-path-from-user-controlled-data”*, se ha hecho *merge* a main. Los resultados han sido:
+
+<img width="886" height="110" alt="image" src="https://github.com/user-attachments/assets/730dd956-5199-4352-a882-ae969b1efd95" />
+Se han solucionado 3 problemas, y no han aparecido nuevos.
+
+En este punto, los problemas con severidad *Blocker* han sido eliminados, no existiendo ninguno de ellos.
+
+## 5. Severidad alta: Define a constant instead of duplicating this literal…
+
+Este problema se reporta una gran cantidad de veces, y el motivo es que algunas expresiones de tipo cadena se repiten muchas veces al imprimir, en lugar de definirse una vez como una constante y posteriormente referenciarse.
+
+<img width="886" height="106" alt="image" src="https://github.com/user-attachments/assets/5413651c-d4b0-45af-b2bf-5a91428f3075" />
+
+La solución es tan sencilla como definir constantes para cada literal que se repita una cantidad considerable de veces y utilizar dichas constantes. Este problema ha ocurrido en los mensajes de error, que habitualmente imprimen texto idéntico en diferentes casos.
+
+Para solucionarlo, se ha creado una clase “*ErrorMessages”* en la cual se han definido los mensajes de error posibles, a los cuales se les hace referencia para mostrarlos cuando es necesario.
+
+<img width="886" height="475" alt="image" src="https://github.com/user-attachments/assets/358a4969-340b-4421-b295-df36183460eb" />
+
+Tras implementar la solución en la rama *“hot-fix/constants-instead-of-duplicated-literals”*, se ha obtenido el siguiente resultado:
+
+<img width="886" height="112" alt="image" src="https://github.com/user-attachments/assets/6fdc5eb1-e674-4d9e-a745-8990f360dd89" />
+
+Se han solucionado 9 problemas pero han aparecido 4 nuevos.
+
+## Estado del proyecto tras aplicar los *fixes*
+
+Como se puede ver en el gráfico, tras realizar estos 5 *fixes*, que el número de *issues* se ha visto ligeramente disminuido. Por cada *fix* aplicado se han reducido más de uno y además, en las dos ocasiones en las que se han producido problemas nuevos, el número de estos ha sido inferior al número de problemas solucionados.
+
+<img width="464" height="409" alt="image" src="https://github.com/user-attachments/assets/fbc3f934-f2a8-429e-8177-c5fcba395941" />
+
+También se puede observar que tras los arreglos, se ha pasado de incumplir 3 condiciones a incumplir 2\. Además el ratio de duplicidad se ha visto reducido de un 60.41% a un 45.49%.
+
+<img width="419" height="388" alt="image" src="https://github.com/user-attachments/assets/e350dc00-2d10-4b96-8bc8-f03cdbf6b960" />
+
+## Historial de *workflow runs*
+Se puede observar cómo se ha realizado el análisis del proyecto tras cada *merge* a la rama principal desde ramas en las que se aplicaron *fixes*.  
+<img width="886" height="261" alt="image" src="https://github.com/user-attachments/assets/f28ae30f-bc74-48c0-9483-becc45a4f96b" />
 
 # 4\. SonarCloud de Temas y Artistas (TYA)  
 Inicialmente la salud del repositorio reportado por SonarCloud es la siguiente:  
