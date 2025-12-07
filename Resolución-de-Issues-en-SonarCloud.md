@@ -47,6 +47,7 @@ Se han solucionado 22 problemas y han aparecido 11 nuevos.
 
 ## Descenso en el gráfico
 <img width="652" height="575" alt="image" src="https://github.com/user-attachments/assets/b1dff11f-a747-40c4-a915-7516474f1f1b" />  
+
 Se puede ver que tras arreglar ese problema, el gráfico de **issues** ha comenzado a bajar.
 
 # 3\. SonarCloud de Sesiones y Usuarios (SYU)
