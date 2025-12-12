@@ -1,9 +1,4 @@
 # Gestión de Proyectos Software
-
-Práctica 1  
-Revisión 2  
-12 DIC 2025
-
 ## Índice
 
 1. [Definición de la empresa de desarrollo de software](#1-definición-de-la-empresa-de-desarrollo-de-software)
@@ -77,7 +72,8 @@ Al finalizar el *sprint* pasada la semana, se realizará una reunión en la que 
 
 A continuación, se puede observar el gráfico que describe lo mencionado anteriormente.
 
-**![Gráfico del flujo de Scrum][image1]**
+<img width="1920" height="1080" alt="Gráfico del flujo de Scrum" src="https://github.com/user-attachments/assets/4f7000b0-c383-4ba6-9b86-e24f4f6fb54e" />
+
 
 Se ha establecido que se realizarán 3 *sprints*.
 
@@ -651,15 +647,17 @@ Las horas indicadas representan una estimación media por tarea individual, supo
 
 # 13. Diagrama de red de requisitos
 
-A continuación se presenta un diagrama de red en el cual se muestra la ruta crítica (en rojo) para el desarrollo del proyecto.
+A continuación se presenta un diagrama de red.
 
-> *Nota: Si tienes un diagrama aquí, asegúrate de que la imagen se llame correctamente o usa una herramienta externa.*
+<img width="1331" height="1242" alt="diagrama_dependencias_requisitos" src="https://github.com/user-attachments/assets/fa461060-1a0e-4ffa-bac1-ce7d5ebaad9e" />
 
 # 14. Viabilidad del proyecto: Cálculos de aprovechamiento de recursos y plazo
 
 Una vez estimado el tiempo que va a tomar realizar cada uno de los requisitos, se procede a calcular el aprovechamiento de recursos y el plazo estimado para la finalización del proyecto.
 
 En cuanto a la **viabilidad de horas**, se ha calculado que serán necesarias 93 horas para el primer sprint, 88 para el segundo y 78 para el tercero, excluyendo las tareas de gestión de los mismos (que de igual forma seguirían mostrando un gráfico viable, ya que tan solo suman unas 5 horas a cada sprint, pero se realizan de forma conjunta entre todos los miembros del equipo).
+
+<img width="960" height="600" alt="viab" src="https://github.com/user-attachments/assets/d7e79552-db49-41d4-880a-04bdc2808730" />
 
 | Sprint | Horas | Aprovechamiento | Viable |
 | :---: | :---: | :---: | :---: |
@@ -677,11 +675,22 @@ En cuanto a la viabilidad para el **aprovechamiento de recursos** se muestra en 
 | José Manuel de Torres Domínguez | 19 h | 18 h | 16 h |
 | Samuel Monasterio Pérez | 19 h | 18 h | 16 h |
 
+<img width="1200" height="600" alt="v1" src="https://github.com/user-attachments/assets/874253eb-1ffe-474d-9ccf-d40d94185fe1" />
+
+<img width="1200" height="600" alt="v2" src="https://github.com/user-attachments/assets/f9b48461-681c-466b-b068-27be584c0997" />
+
+<img width="1200" height="600" alt="v3" src="https://github.com/user-attachments/assets/51f2fa5f-4c0f-403e-8631-bb954380f704" />
+
+Como se puede comprobar, todas las gráficas muestran que la viabilidad del proyecto está asegurada, ya que la viabilidad de los recursos en los 3 sprints no excede el límite establecido.
+
 # 15. Justificación del camino seguido y longitud
 
-Para la realización del proyecto se ha seguido el camino crítico, en el cual se ha priorizado el desarrollo de los requisitos indispensables para el funcionamiento de la página web.
+La planificación de nuestro proyecto ha sido escogido tras evaluar diferentes métricas para optimizar el tiempo y el esfuerzo necesario. En concreto, el camino que hemos seleccionado, y el que está dispuesto de tal forma en el ProjectLibre, es el mejor camino que hemos observado al jugar con la organización temporal de las diferentes tareas y subtareas a realizar en el proyecto.
+
+En ProjectLibre podemos observar que en el último sprint, la tarea HU-27 Sistema de tarjeta de regalo, asociada al recurso Samuel Monasterio Pérez, está marcada en rojo. Esta tarea indica el camino crítico, es decir, si se retrasaría esta tarea se retrasaría la terminación del proyecto.
 
 De tal forma, podemos concluir finalmente con un camino de longitud total de 20 días aproximadamente, siendo una media de 54,5 horas por cada miembro del equipo, y un total de 272,5 horas en total de trabajo realizado (sin ser en paralelo).
+
 
 # 16. Tareas de gestión del Sprint
 
